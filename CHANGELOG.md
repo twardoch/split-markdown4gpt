@@ -5,6 +5,7 @@ All notable changes to `split-markdown4gpt` are documented here.
 ## [Unreleased]
 
 ### Changed
+
 - **Build system**: migrated from `setup.cfg` / `setup.py` + `setuptools_scm` to a
   fully self-contained `pyproject.toml` using `hatchling` + `hatch-vcs`.
 - **Linting**: replaced `black` / `isort` / `flake8` with `ruff` (configured in
@@ -22,6 +23,7 @@ All notable changes to `split-markdown4gpt` are documented here.
   `importlib.metadata` directly; added `__all__`.
 
 ### Added
+
 - MkDocs Material documentation site (`docs/`, `mkdocs.yml`) with:
   - *Why Splitting Matters* page explaining context-window constraints.
   - *Usage* page with CLI and Python examples.

@@ -9,50 +9,50 @@ readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
 keywords = [
-    "python",
-    "nlp",
-    "markdown",
-    "natural-language-processing",
-    "text-analysis",
-    "openai",
-    "text-summarization",
-    "summarization",
-    "text-processing",
-    "gpt",
-    "data-preprocessing",
-    "mistletoe",
-    "split-text",
-    "text-tokenization",
-    "openai-gpt",
-    "gpt-3",
-    "gpt-4",
-    "llm",
-    "context-window",
-    "chunking",
+  "python",
+  "nlp",
+  "markdown",
+  "natural-language-processing",
+  "text-analysis",
+  "openai",
+  "text-summarization",
+  "summarization",
+  "text-processing",
+  "gpt",
+  "data-preprocessing",
+  "mistletoe",
+  "split-text",
+  "text-tokenization",
+  "openai-gpt",
+  "gpt-3",
+  "gpt-4",
+  "llm",
+  "context-window",
+  "chunking",
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Intended Audience :: Developers",
-    "Intended Audience :: Science/Research",
-    "Topic :: Text Processing",
-    "Topic :: Text Processing :: Markup :: Markdown",
-    "License :: OSI Approved :: Apache Software License",
-    "Operating System :: OS Independent",
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Topic :: Text Processing",
+  "Topic :: Text Processing :: Markup :: Markdown",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
 ]
 requires-python = ">=3.10"
 dependencies = [
-    "fire>=0.5.0",
-    "mistletoe>=1.1.0",
-    "python-frontmatter>=1.0.0",
-    "PyYAML>=5.1",
-    "regex>=2023.6.3",
-    "syntok>=1.4.4",
-    "tiktoken>=0.4.0",
+  "fire>=0.5.0",
+  "mistletoe>=1.1.0",
+  "python-frontmatter>=1.0.0",
+  "PyYAML>=5.1",
+  "regex>=2023.6.3",
+  "syntok>=1.4.4",
+  "tiktoken>=0.4.0",
 ]
 dynamic = ["version"]
 
@@ -63,14 +63,8 @@ Source = "https://github.com/twardoch/split-markdown4gpt"
 "Bug Tracker" = "https://github.com/twardoch/split-markdown4gpt/issues"
 
 [project.optional-dependencies]
-testing = [
-    "pytest>=7.0",
-    "pytest-cov>=4.0",
-]
-docs = [
-    "mkdocs-material>=9.0",
-    "mkdocstrings[python]>=0.20",
-]
+testing = ["pytest>=7.0", "pytest-cov>=4.0"]
+docs = ["mkdocs-material>=9.0", "mkdocstrings[python]>=0.20"]
 
 [project.scripts]
 mdsplit4gpt = "split_markdown4gpt.__main__:cli"
@@ -86,21 +80,16 @@ packages = ["src/split_markdown4gpt"]
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "/src",
-    "/tests",
-    "/docs",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE.txt",
+  "/src",
+  "/tests",
+  "/docs",
+  "README.md",
+  "CHANGELOG.md",
+  "LICENSE.txt",
 ]
 
 [tool.hatch.envs.default]
-dependencies = [
-    "pytest>=7.0",
-    "pytest-cov>=4.0",
-    "ruff>=0.4.0",
-    "mypy>=1.8",
-]
+dependencies = ["pytest>=7.0", "pytest-cov>=4.0", "ruff>=0.4.0", "mypy>=1.8"]
 
 [tool.hatch.envs.default.scripts]
 test = "pytest {args:tests}"
@@ -118,7 +107,7 @@ line-length = 88
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "UP", "B", "C4", "N"]
-ignore = ["E501", "B019"]  # B019: lru_cache on method is intentional here
+ignore = ["E501", "B019"]                           # B019: lru_cache on method is intentional here
 
 [tool.ruff.lint.isort]
 known-first-party = ["split_markdown4gpt"]

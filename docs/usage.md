@@ -14,11 +14,11 @@ mdsplit4gpt large_doc.md --model gpt-3.5-turbo --limit 4096 --separator "=== SPL
 
 Outputs all chunks joined by the separator. Redirect to a file or pipe to another tool.
 
-| Flag | Default | Description |
-|---|---|---|
-| `--model` | `gpt-3.5-turbo` | Tiktoken model (determines token counting) |
-| `--limit` | model max | Max tokens per chunk |
-| `--separator` | `=== SPLIT ===` | String inserted between chunks in output |
+| Flag          | Default         | Description                                |
+| ------------- | --------------- | ------------------------------------------ |
+| `--model`     | `gpt-3.5-turbo` | Tiktoken model (determines token counting) |
+| `--limit`     | model max       | Max tokens per chunk                       |
+| `--separator` | `=== SPLIT ===` | String inserted between chunks in output   |
 
 ## Python — quick API
 

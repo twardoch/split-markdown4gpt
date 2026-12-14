@@ -4,11 +4,11 @@
 
 Every LLM API call operates within a hard token limit — a ceiling on the combined length of the prompt and the generated response. Common limits are:
 
-| Model | Context window |
-|---|---|
-| GPT-3.5 Turbo | 4,096 tokens |
-| GPT-3.5 Turbo 16k | 16,384 tokens |
-| GPT-4 | 8,192 tokens |
+| Model                | Context window |
+| -------------------- | -------------- |
+| GPT-3.5 Turbo        | 4,096 tokens   |
+| GPT-3.5 Turbo 16k    | 16,384 tokens  |
+| GPT-4                | 8,192 tokens   |
 | GPT-4 Turbo / GPT-4o | 128,000 tokens |
 
 A "token" is roughly 0.75 words in English, so 4,096 tokens is about 3,000 words — just under five pages of dense text. Even 128k tokens is only around 90,000 words; a single large codebase documentation site can easily exceed that.
@@ -31,10 +31,10 @@ Models trained on coherent text produce incoherent output when fed incoherent in
 `split-markdown4gpt` parses the Markdown document as an abstract syntax tree (AST) using `mistletoe`, then works with complete structural units:
 
 1. **Headings** define section boundaries. The splitter respects the heading hierarchy (H1 → H2 → H3) so a chunk always begins at a logical section start.
-2. **Paragraphs, code blocks, lists, and tables** are treated as atomic units. They are never broken mid-block.
-3. **Token counting** uses `tiktoken` — the same tokenizer the OpenAI models use — so the count is exact rather than approximated.
-4. **Greedy packing** fills each chunk as full as possible without exceeding the limit, minimising the total number of API calls needed.
-5. **Sentence-level fallback** handles the edge case where a single paragraph exceeds the limit. `syntok` splits it into sentences and packs those instead.
+1. **Paragraphs, code blocks, lists, and tables** are treated as atomic units. They are never broken mid-block.
+1. **Token counting** uses `tiktoken` — the same tokenizer the OpenAI models use — so the count is exact rather than approximated.
+1. **Greedy packing** fills each chunk as full as possible without exceeding the limit, minimising the total number of API calls needed.
+1. **Sentence-level fallback** handles the edge case where a single paragraph exceeds the limit. `syntok` splits it into sentences and packs those instead.
 
 ## Example
 

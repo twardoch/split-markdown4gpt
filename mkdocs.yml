@@ -5,7 +5,6 @@ site_url: https://twardoch.github.io/split-markdown4gpt/
 repo_url: https://github.com/twardoch/split-markdown4gpt
 repo_name: twardoch/split-markdown4gpt
 edit_uri: edit/main/docs/
-
 theme:
   name: material
   palette:
@@ -29,7 +28,6 @@ theme:
     - search.highlight
     - content.code.annotate
     - content.code.copy
-
 markdown_extensions:
   - admonition
   - pymdownx.details
@@ -43,7 +41,6 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
-
 plugins:
   - search
   - mkdocstrings:
@@ -53,7 +50,6 @@ plugins:
             docstring_style: google
             show_source: true
             show_bases: true
-
 nav:
   - Home: index.md
   - Why Splitting Matters: why-splitting.md

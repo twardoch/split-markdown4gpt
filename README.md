@@ -7,9 +7,9 @@ LLMs have finite context windows. A 50,000-word documentation site won't fit in 
 Every LLM API call has a hard token limit (e.g. 4,096 tokens for GPT-3.5, 8,192 for GPT-4). Exceeding it raises an error. Naive character-based chunking cuts through sentences, code blocks, and headings — destroying context. This tool:
 
 1. Parses the Markdown AST (via `mistletoe`)
-2. Counts tokens using the same tokenizer the model uses (via `tiktoken`)
-3. Packs as many complete sections as fit within the limit
-4. When a single section exceeds the limit, falls back to sentence-level splitting (via `syntok`)
+1. Counts tokens using the same tokenizer the model uses (via `tiktoken`)
+1. Packs as many complete sections as fit within the limit
+1. When a single section exceeds the limit, falls back to sentence-level splitting (via `syntok`)
 
 The result: chunks that respect heading hierarchy, never split a sentence across chunks, and are as large as possible without exceeding the token budget.
 
@@ -27,11 +27,11 @@ mdsplit4gpt large_doc.md --model gpt-3.5-turbo --limit 4096 --separator "=== SPL
 
 Outputs all sections joined by the separator. Redirect to a file or pipe to another tool.
 
-| Flag | Default | Description |
-|------|---------|-------------|
-| `--model` | `gpt-3.5-turbo` | Tokenizer model (determines token counting) |
-| `--limit` | model max | Max tokens per chunk |
-| `--separator` | `=== SPLIT ===` | String inserted between chunks in output |
+| Flag          | Default         | Description                                 |
+| ------------- | --------------- | ------------------------------------------- |
+| `--model`     | `gpt-3.5-turbo` | Tokenizer model (determines token counting) |
+| `--limit`     | model max       | Max tokens per chunk                        |
+| `--separator` | `=== SPLIT ===` | String inserted between chunks in output    |
 
 ## Python API
 
